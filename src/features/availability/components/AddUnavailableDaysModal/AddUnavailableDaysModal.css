@@ -1,8 +1,3 @@
-
-/* =====================================
-   MODAL OVERLAY
-===================================== */
-
 .unavailable-modal-overlay {
   position: fixed;
   inset: 0;
@@ -26,10 +21,6 @@
   box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
   color: #202024;
 }
-
-/* =====================================
-   HEADER
-===================================== */
 
 .unavailable-modal-header {
   display: flex;
@@ -68,10 +59,6 @@
 .modal-close-button:hover {
   color: #111;
 }
-
-/* =====================================
-   CALENDAR
-===================================== */
 
 .calendar-container {
   padding: 12px 14px 10px;
@@ -181,10 +168,6 @@
   font-size: 10px;
 }
 
-/* =====================================
-   SELECTED DATE RANGE
-===================================== */
-
 .selected-range-summary {
   min-height: 38px;
   display: flex;
@@ -205,10 +188,6 @@
 .selected-range-summary strong {
   font-weight: 600;
 }
-
-/* =====================================
-   PERSONAL NOTE
-===================================== */
 
 .unavailable-note-field {
   margin-top: 18px;
@@ -241,10 +220,6 @@
 .unavailable-note-field input::placeholder {
   color: #999;
 }
-
-/* =====================================
-   BOOKING CONFLICT WARNING
-===================================== */
 
 .booking-conflict-warning {
   padding: 14px 15px;
@@ -291,10 +266,6 @@
   font-size: 11px;
 }
 
-/* =====================================
-   FOOTER
-===================================== */
-
 .unavailable-modal-footer {
   display: flex;
   justify-content: flex-end;
@@ -336,10 +307,6 @@
   opacity: 0.4;
   cursor: not-allowed;
 }
-
-/* =====================================
-   RESPONSIVE
-===================================== */
 
 @media (max-width: 600px) {
   .unavailable-modal-overlay {

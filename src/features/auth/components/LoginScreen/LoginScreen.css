@@ -18,9 +18,16 @@
   color: #303039;
 }
 
-.modal-heading p { margin: 0; font-size: 16px; color: #777; }
+.modal-heading p {
+  margin: 0;
+  font-size: 16px;
+  color: #777;
+}
 
-.sign-in-form { display: flex; flex-direction: column; }
+.sign-in-form {
+  display: flex;
+  flex-direction: column;
+}
 
 .login-options {
   display: flex;
@@ -38,9 +45,15 @@
   cursor: pointer;
 }
 
-.login-options button.active, .login-options p.active { color: #303039; }
+.login-options button.active,
+.login-options p.active {
+  color: #303039;
+}
 
-.login-options p { margin: 0; font-size: 15px; }
+.login-options p {
+  margin: 0;
+  font-size: 15px;
+}
 
 .login-input {
   width: 100%;
@@ -55,8 +68,13 @@
   transition: border-color .2s ease;
 }
 
-.login-input::placeholder { color: #999; }
-.login-input:focus { border-color: #888; }
+.login-input::placeholder {
+  color: #999;
+}
+
+.login-input:focus {
+  border-color: #888;
+}
 
 .social-login {
   display: flex;
@@ -83,7 +101,9 @@
   cursor: pointer;
 }
 
-.social-button:hover { background: #f8f8f8; }
+.social-button:hover {
+  background: #f8f8f8;
+}
 
 .google-icon {
   font-size: 22px;
@@ -94,12 +114,32 @@
   color: transparent;
 }
 
-.apple-icon { width: 21px; height: 21px; }
+.apple-icon {
+  width: 21px;
+  height: 21px;
+}
 
 @media (max-width: 600px) {
-  .modal-logo { width: 64px; height: 64px; }
-  .modal-heading h2 { font-size: 19px; }
-  .modal-heading p { font-size: 14px; }
-  .social-login { margin-left: -24px; margin-right: -24px; padding: 26px 24px 0; }
-  .login-options button { font-size: 13px; }
+  .modal-logo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .modal-heading h2 {
+    font-size: 19px;
+  }
+
+  .modal-heading p {
+    font-size: 14px;
+  }
+
+  .social-login {
+    margin-left: -24px;
+    margin-right: -24px;
+    padding: 26px 24px 0;
+  }
+
+  .login-options button {
+    font-size: 13px;
+  }
 }

@@ -1,10 +1,3 @@
-/* :root {
-  font-family: Inter, Helvetica, sans-serif;
-  background: #FAFAFA;
-  font-optical-sizing: auto;
-  font-weight: 400;
-} */
-
 * {
   box-sizing: border-box;
   padding: 0;
@@ -16,10 +9,7 @@ html {
 }
 
 body {
-  /* min-width: 320px; */
-  /* min-height: 100vh; */
   background: #FAFAFA;
-  /* color: #333; */
   font-family: Inter, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -28,7 +18,3 @@ button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
-/* 
-#root {
-  min-height: 100vh;
-} */
