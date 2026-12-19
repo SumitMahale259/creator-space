@@ -1,8 +1,3 @@
-
-* {
-  box-sizing: border-box;
-}
-
 .dashboard-layout {
   display: flex;
   min-height: 100vh;
@@ -109,6 +104,38 @@
 .sidebar-navigation {
   flex: 1;
   overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.sidebar-navigation::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
+.sidebar-navigation::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-navigation::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 10px;
+}
+
+.sidebar-navigation:hover {
+  scrollbar-width: thin;
+  scrollbar-color: #c8c9ce transparent;
+}
+
+.sidebar-navigation:hover::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-navigation:hover::-webkit-scrollbar-thumb {
+  background: #c8c9ce;
+}
+
+.sidebar-navigation:hover::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .sidebar-navigation .sidebar-section {

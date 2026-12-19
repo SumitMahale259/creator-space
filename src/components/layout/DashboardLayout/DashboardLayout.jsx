@@ -1,96 +1,91 @@
-
-import { useEffect, useMemo, useState } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import './DashboardLayout.css';
-import { getBookings, saveBookings } from '../../../services/bookingStorage';
-import { UpcomingCallReminder } from '../../../features/dashboard';
-// import { getBookings } from '../../services/bookingStorage';
+import { useEffect, useMemo, useState } from "react";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
+import "./DashboardLayout.css";
+import { getBookings, saveBookings } from "../../../services/bookingStorage";
+import { UpcomingCallReminder } from "../../../features/dashboard";
 
 const navigation = [
   {
-    title: 'OVERVIEW',
+    title: "OVERVIEW",
     items: [
-      { name: 'Home', icon: '⌂', path: '/dashboard' },
-      { name: 'Bookings', icon: '▦', path: '/dashboard/bookings' },
-      { name: 'Messages', icon: '☏', path: '/dashboard/messages' },
-      { name: 'Analytics', icon: '▥', path: '/dashboard/analytics' },
+      { name: "Home", icon: "⌂", path: "/dashboard" },
+      { name: "Bookings", icon: "▦", path: "/dashboard/bookings" },
+      { name: "Messages", icon: "☏", path: "/dashboard/messages" },
+      { name: "Analytics", icon: "▥", path: "/dashboard/analytics" },
     ],
   },
   {
-    title: 'MAIN',
+    title: "MAIN",
     items: [
-      { name: 'Brands & Work', icon: '♧', path: '/dashboard/brands' },
-      { name: 'DM Automation', icon: 'ϟ', path: '/dashboard/automation' },
-      { name: 'Scheduling Posts', icon: '▧', path: '/dashboard/scheduling' },
+      { name: "Brands & Work", icon: "♧", path: "/dashboard/brands" },
+      { name: "DM Automation", icon: "ϟ", path: "/dashboard/automation" },
+      { name: "Scheduling Posts", icon: "▧", path: "/dashboard/scheduling" },
     ],
   },
   {
-    title: 'MORE',
+    title: "MORE",
     items: [
-      { name: 'Wallet & Earnings', icon: '▱', path: '/dashboard/wallet' },
-      { name: 'Learn & Earn', icon: '◫', path: '/dashboard/learn' },
+      { name: "Wallet & Earnings", icon: "▱", path: "/dashboard/wallet" },
+      { name: "Learn & Earn", icon: "◫", path: "/dashboard/learn" },
     ],
   },
 ];
 
 export default function DashboardLayout({ profile }) {
-
   const location = useLocation();
-  const showUpcomingReminder = location.pathname !== '/dashboard/bookings' && !location.pathname.startsWith('/dashboard/bookings/');
+  const showUpcomingReminder =
+    location.pathname !== "/dashboard/bookings" &&
+    !location.pathname.startsWith("/dashboard/bookings/");
 
-  const firstName = profile?.firstName || '';
-  const lastName = profile?.lastName || '';
-  const username = profile?.username || '';
+  const firstName = profile?.firstName || "";
+  const lastName = profile?.lastName || "";
+  const username = profile?.username || "";
 
-  const fullName = `${firstName} ${lastName}`.trim() || 'Creator';
+  const fullName = `${firstName} ${lastName}`.trim() || "Creator";
 
   // Generate initials from first and last name.
   const initials = `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase();
 
   // Handle uploaded profile picture.
-  const [profileImage, setProfileImage] = useState('');
+  const [profileImage, setProfileImage] = useState("");
 
+  // Load booking data from localStorage
+  const [bookingData, setBookingData] = useState(getBookings);
 
+  // Get requests and upcoming bookings
+  const { requests, upcoming, past } = bookingData;
 
-    // Load booking data from localStorage
-    const [bookingData, setBookingData] = useState(getBookings);
+  // Save booking data whenever it changes
+  useEffect(() => {
+    saveBookings(bookingData);
+  }, [bookingData]);
 
-    // Get requests and upcoming bookings
-    const { requests, upcoming, past } = bookingData;
+  // Update current time every second
+  const [now, setNow] = useState(Date.now());
 
-    // Save booking data whenever it changes
-    useEffect(() => {
-      saveBookings(bookingData);
-    }, [bookingData]);
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setNow(Date.now());
+    }, 1000);
 
-    // Update current time every second
-    const [now, setNow] = useState(Date.now());
+    return () => window.clearInterval(timer);
+  }, []);
 
-    useEffect(() => {
-      const timer = window.setInterval(() => {
-        setNow(Date.now());
-      }, 1000);
+  // Sort upcoming bookings
+  const sortedUpcoming = useMemo(
+    () =>
+      [...upcoming].sort((a, b) => new Date(a.startAt) - new Date(b.startAt)),
+    [upcoming],
+  );
 
-      return () => window.clearInterval(timer);
-    }, []);
-
-    // Sort upcoming bookings
-    const sortedUpcoming = useMemo(
-      () =>
-        [...upcoming].sort(
-          (a, b) => new Date(a.startAt) - new Date(b.startAt)
-        ),
-      [upcoming]
-    );
-
-    // Find next upcoming call
-    const nextCall = sortedUpcoming.find(
-      (booking) => new Date(booking.endAt).getTime() > now
-    ) || null;
+  // Find next upcoming call
+  const nextCall =
+    sortedUpcoming.find((booking) => new Date(booking.endAt).getTime() > now) ||
+    null;
 
   useEffect(() => {
     if (!profile?.profilePicture) {
-      setProfileImage('');
+      setProfileImage("");
       return;
     }
 
@@ -103,13 +98,10 @@ export default function DashboardLayout({ profile }) {
 
   return (
     <div className="dashboard-layout">
-
       <aside className="dashboard-sidebar">
-
         {/* Brand */}
         <div className="sidebar-brand">
-          <span className="brand-icon">
-          </span>
+          <span className="brand-icon"></span>
           <span>Creators.app</span>
         </div>
 
@@ -117,20 +109,12 @@ export default function DashboardLayout({ profile }) {
         <div className="sidebar-section website-section">
           <p className="sidebar-label">YOUR WEBSITE</p>
 
-          <NavLink
-            to="/website-preview"
-            className="website-link"
-          >
+          <NavLink to="/website-preview" className="website-link">
             <span className="website-avatar">
-              {/* {profileImage ? (
-                <img src={profileImage} alt={fullName} />
-              ) : (
-                initials
-              )} */}
               {initials}
             </span>
 
-            <span>creators.app/{username || 'yourname'}</span>
+            <span>creators.app/{username || "yourname"}</span>
 
             <span className="website-arrow">›</span>
           </NavLink>
@@ -146,20 +130,13 @@ export default function DashboardLayout({ profile }) {
                 <NavLink
                   key={item.name}
                   to={item.path}
-                  end={item.path === '/dashboard'}
+                  end={item.path === "/dashboard"}
                   className={({ isActive }) =>
-                    `sidebar-nav-link ${isActive ? 'active' : ''}`
+                    `sidebar-nav-link ${isActive ? "active" : ""}`
                   }
                 >
-                  <span className="sidebar-nav-icon">
-                    {item.icon}
-                  </span>
-
+                  <span className="sidebar-nav-icon">{item.icon}</span>
                   <span>{item.name}</span>
-
-                  {/* {item.name === 'Brands & Work' && (
-                    <span className="notification-count">3</span>
-                  )} */}
                 </NavLink>
               ))}
             </div>
@@ -168,13 +145,7 @@ export default function DashboardLayout({ profile }) {
 
         {/* User Profile */}
         <div className="sidebar-profile">
-
           <div className="profile-avatar">
-            {/* {profileImage ? (
-              <img src={profileImage} alt={fullName} />
-            ) : (
-              initials
-            )} */}
             {initials}
           </div>
 
@@ -182,20 +153,13 @@ export default function DashboardLayout({ profile }) {
             <strong>{fullName}</strong>
             <span>@{username}</span>
           </div>
-
-          {/* <span className="profile-arrow">⌃</span> */}
-
         </div>
-
       </aside>
 
       <main className="dashboard-content">
         <div className="dashboard-global-topbar">
           {showUpcomingReminder && (
-            <UpcomingCallReminder
-              booking={nextCall}
-              now={now}
-            />
+            <UpcomingCallReminder booking={nextCall} now={now} />
           )}
         </div>
         <Outlet
@@ -210,7 +174,6 @@ export default function DashboardLayout({ profile }) {
           }}
         />
       </main>
-
     </div>
   );
 }
