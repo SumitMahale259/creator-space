@@ -1,0 +1,38 @@
+.brand-activity-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 13px 15px;
+  border: 1px solid #e2e2e5;
+  border-radius: 13px;
+  background: white;
+  color: #24242a;
+  text-align: left;
+  cursor: pointer;
+}
+
+.brand-activity-sparkle {
+  font-size: 20px;
+  color: #65656e;
+}
+
+.brand-activity-card>span:nth-child(2) {
+  flex: 1;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.brand-activity-card strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.brand-activity-card strong b {
+  font-size: 18px;
+  font-weight: 400;
+}

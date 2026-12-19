@@ -1,0 +1,105 @@
+.modal-logo {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 26px;
+  border-radius: 50%;
+  background: #f3f3f3;
+}
+
+.modal-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.modal-heading h2 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  font-weight: 700;
+  color: #303039;
+}
+
+.modal-heading p { margin: 0; font-size: 16px; color: #777; }
+
+.sign-in-form { display: flex; flex-direction: column; }
+
+.login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+.login-options button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-options button.active, .login-options p.active { color: #303039; }
+
+.login-options p { margin: 0; font-size: 15px; }
+
+.login-input {
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border: 1px solid #dedede;
+  border-radius: 10px;
+  outline: none;
+  font-size: 15px;
+  color: #333;
+  transition: border-color .2s ease;
+}
+
+.login-input::placeholder { color: #999; }
+.login-input:focus { border-color: #888; }
+
+.social-login {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 32px -48px 0;
+  padding: 32px 48px 0;
+  border-top: 1px solid #eee;
+}
+
+.social-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 43px;
+  border: 1px solid #dedede;
+  border-radius: 11px;
+  background: #fff;
+  color: #303039;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.social-button:hover { background: #f8f8f8; }
+
+.google-icon {
+  font-size: 22px;
+  font-weight: 700;
+  background: conic-gradient(from -45deg, #4285f4 0deg 90deg, #34a853 90deg 180deg, #fbbc05 180deg 270deg, #ea4335 270deg 360deg);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.apple-icon { width: 21px; height: 21px; }
+
+@media (max-width: 600px) {
+  .modal-logo { width: 64px; height: 64px; }
+  .modal-heading h2 { font-size: 19px; }
+  .modal-heading p { font-size: 14px; }
+  .social-login { margin-left: -24px; margin-right: -24px; padding: 26px 24px 0; }
+  .login-options button { font-size: 13px; }
+}

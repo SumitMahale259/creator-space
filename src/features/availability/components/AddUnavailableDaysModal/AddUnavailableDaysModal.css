@@ -1,0 +1,370 @@
+
+/* =====================================
+   MODAL OVERLAY
+===================================== */
+
+.unavailable-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 20, 24, 0.43);
+  backdrop-filter: blur(1px);
+}
+
+.unavailable-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 28px;
+  border-radius: 19px;
+  background: #fff;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+  color: #202024;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.unavailable-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.unavailable-modal-header h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.unavailable-modal-header p {
+  margin: 0;
+  color: #77777e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.modal-close-button {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: #777;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close-button:hover {
+  color: #111;
+}
+
+/* =====================================
+   CALENDAR
+===================================== */
+
+.calendar-container {
+  padding: 12px 14px 10px;
+  border: 1px solid #dedee2;
+  border-radius: 13px;
+}
+
+.calendar-header {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.calendar-header strong {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.calendar-header button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: #777;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.calendar-header button:hover {
+  color: #17171b;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px 0;
+}
+
+.calendar-weekday {
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: #88888e;
+  font-size: 10px;
+}
+
+.calendar-empty {
+  height: 42px;
+}
+
+.calendar-date {
+  position: relative;
+  height: 42px;
+  width: 100%;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #29292e;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.calendar-date:not(:disabled):hover {
+  background: #f0f0f2;
+  border-radius: 8px;
+}
+
+.calendar-date.past-date {
+  color: #d0d0d3;
+  cursor: not-allowed;
+}
+
+.calendar-date.already-unavailable {
+  color: #bcbcc1;
+  background: #f5f5f6;
+  cursor: not-allowed;
+}
+
+.calendar-date.selected-date {
+  background: #e8e8eb;
+}
+
+.calendar-date.range-start,
+.calendar-date.range-end {
+  background: #19191d;
+  color: white;
+  font-weight: 600;
+}
+
+.calendar-date.range-start {
+  border-radius: 10px 0 0 10px;
+}
+
+.calendar-date.range-end {
+  border-radius: 0 10px 10px 0;
+}
+
+.calendar-date.range-start.range-end {
+  border-radius: 10px;
+}
+
+.calendar-legend {
+  margin: 10px 0 0;
+  color: #929299;
+  font-size: 10px;
+}
+
+/* =====================================
+   SELECTED DATE RANGE
+===================================== */
+
+.selected-range-summary {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  margin-top: 17px;
+  border-radius: 9px;
+  background: #f2f2f3;
+  font-size: 11px;
+}
+
+.selected-range-summary > span {
+  color: #555;
+  font-size: 15px;
+}
+
+.selected-range-summary strong {
+  font-weight: 600;
+}
+
+/* =====================================
+   PERSONAL NOTE
+===================================== */
+
+.unavailable-note-field {
+  margin-top: 18px;
+}
+
+.unavailable-note-field label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.unavailable-note-field input {
+  width: 100%;
+  height: 41px;
+  padding: 0 12px;
+  border: 1px solid #dedee2;
+  border-radius: 10px;
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+  color: #29292e;
+  box-sizing: border-box;
+}
+
+.unavailable-note-field input:focus {
+  border-color: #77777e;
+}
+
+.unavailable-note-field input::placeholder {
+  color: #999;
+}
+
+/* =====================================
+   BOOKING CONFLICT WARNING
+===================================== */
+
+.booking-conflict-warning {
+  padding: 14px 15px;
+  margin-top: 17px;
+  border-radius: 12px;
+  background: #fff4e5;
+  color: #98601b;
+}
+
+.warning-heading {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.conflicting-booking {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 10px;
+  margin-bottom: 9px;
+  color: #29292e;
+  font-size: 11px;
+}
+
+.conflicting-booking strong {
+  font-weight: 650;
+}
+
+.conflicting-booking span {
+  color: #666;
+}
+
+.booking-conflict-warning p {
+  margin: 11px 0 0;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.range-error {
+  margin: 12px 0 0;
+  color: #c0392b;
+  font-size: 11px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.unavailable-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 19px;
+}
+
+.unavailable-modal-footer button {
+  height: 41px;
+  padding: 0 17px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-cancel-button {
+  background: white;
+  border: 1px solid #dedee2;
+  color: #29292e;
+}
+
+.modal-cancel-button:hover {
+  background: #f6f6f7;
+}
+
+.modal-add-button {
+  background: #19191d;
+  border: 1px solid #19191d;
+  color: white;
+}
+
+.modal-add-button:hover:not(:disabled) {
+  background: #38383d;
+}
+
+.modal-add-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+  .unavailable-modal-overlay {
+    padding: 12px;
+  }
+
+  .unavailable-modal {
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  .unavailable-modal-header h2 {
+    font-size: 17px;
+  }
+
+  .calendar-date,
+  .calendar-empty {
+    height: 38px;
+  }
+
+  .unavailable-modal-footer {
+    flex-direction: column-reverse;
+  }
+
+  .unavailable-modal-footer button {
+    width: 100%;
+  }
+}

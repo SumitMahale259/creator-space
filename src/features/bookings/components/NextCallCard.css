@@ -1,0 +1,95 @@
+.next-call-card {
+  padding: 18px;
+  border-radius: 15px;
+  background: #19191d;
+  color: white;
+}
+
+.next-call-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #d0d0d5;
+  font-size: 10px;
+}
+
+.next-call-label {
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #303037;
+  color: #e6e6e9;
+}
+
+.next-call-person {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 17px 0;
+}
+
+.next-call-avatar {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #303037;
+  color: white;
+  font-size: 14px;
+}
+
+.next-call-person>div:last-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.next-call-person strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.next-call-person span {
+  color: #c0c0c6;
+  font-size: 10px;
+}
+
+.next-call-opens {
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+  border-radius: 9px;
+  background: #303037;
+  color: #dedee2;
+  font-size: 11px;
+}
+
+.next-call-join-button {
+  width: 100%;
+  height: 35px;
+  border: 0;
+  border-radius: 9px;
+  background: white;
+  color: #19191d;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.next-call-join-button.live {
+  background: #D94848;
+  color: white;
+}
+
+.next-call-card>p {
+  margin: 13px 0 0;
+  color: #a6a6ae;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.next-call-live .next-call-label {
+  background: #303037;
+}

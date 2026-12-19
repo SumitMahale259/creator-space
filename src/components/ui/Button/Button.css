@@ -1,0 +1,39 @@
+.hero-button {
+  min-width: 109px;
+  min-height: 37px;
+  padding: 10px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #bdbdbd;
+  border-radius: 4px;
+  color: #555;
+  background: #fff;
+  font-size: 12px;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.hero-button--primary {
+  color: #fff;
+  background: #4b4b4b;
+  border-color: #4b4b4b;
+}
+
+.hero-button--primary:hover {
+  background: #333;
+  border-color: #333;
+}
+
+.hero-button--secondary:hover {
+  background: #f0f0f0;
+  border-color: #999;
+}
+
+@media (max-width: 380px) {
+  .hero-button {
+    min-width: 104px;
+    padding-inline: 15px;
+  }
+}

@@ -1,0 +1,296 @@
+.profile-content {
+  width: 100%;
+}
+
+.profile-heading {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.profile-heading h2 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  font-weight: 700;
+  color: #303039;
+}
+
+.profile-heading p {
+  margin: 0;
+  font-size: 15px;
+  color: #777;
+}
+
+.profile-avatar-wrapper {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 25px;
+}
+
+.dummy-profile-avatar {
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e5e5e5;
+  color: #777;
+}
+
+.dummy-profile-avatar svg {
+  width: 45px;
+  height: 45px;
+}
+
+.profile-avatar-add {
+  position: absolute;
+  right: -3px;
+  bottom: 0;
+  width: 25px;
+  height: 25px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #303039;
+  color: #fff;
+  font-size: 19px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.profile-name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.profile-field label {
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+}
+
+.profile-field input {
+  width: 100%;
+  height: 56px;
+  padding: 0 15px;
+  box-sizing: border-box;
+  border: 1px solid #dedede;
+  border-radius: 9px;
+  outline: none;
+  font-size: 15px;
+  color: #333;
+  background: #fff;
+  transition: border-color .2s ease;
+}
+
+.profile-field input::placeholder {
+  color: #999;
+}
+
+.profile-field input:focus {
+  border-color: #888;
+}
+
+.username-field {
+  margin-top: 25px;
+}
+
+.username-preview {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: #888;
+}
+
+.profile-continue {
+  margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+  .profile-heading h2 {
+    font-size: 22px;
+  }
+
+  .profile-name-row {
+    gap: 10px;
+  }
+
+  .profile-field input {
+    height: 52px;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  .profile-avatar-wrapper,
+  .dummy-profile-avatar {
+    width: 75px;
+    height: 75px;
+  }
+
+  .dummy-profile-avatar svg {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+
+
+
+/* Profile picture preview */
+
+.profile-avatar-image {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Crop modal background */
+
+.crop-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Crop modal */
+
+.crop-modal {
+  width: 100%;
+  max-width: 440px;
+  padding: 30px 32px 32px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+
+.crop-modal h2 {
+  margin: 0;
+  color: #292832;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.crop-description {
+  max-width: 320px;
+  margin: 18px auto;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Image crop area */
+
+.crop-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #222;
+}
+
+/* Zoom slider */
+
+.crop-zoom-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  color: #555;
+}
+
+.crop-zoom-control span {
+  font-size: 20px;
+}
+
+.crop-zoom-control input {
+  flex: 1;
+  height: 4px;
+  accent-color: #222;
+  cursor: pointer;
+}
+
+/* Crop modal buttons */
+
+.crop-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.crop-actions button {
+  height: 48px;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.crop-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.crop-cancel-button {
+  flex: 1;
+  color: #555;
+  background: transparent;
+}
+
+.crop-save-button {
+  flex: 1.5;
+  color: #fff;
+  background: #171719;
+  font-weight: 600;
+}
+
+.crop-save-button:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .crop-modal {
+    padding: 25px 20px;
+    border-radius: 16px;
+  }
+
+  .crop-modal h2 {
+    font-size: 20px;
+  }
+
+  .crop-container {
+    aspect-ratio: 1 / 1;
+  }
+
+  .crop-actions {
+    gap: 8px;
+  }
+}
