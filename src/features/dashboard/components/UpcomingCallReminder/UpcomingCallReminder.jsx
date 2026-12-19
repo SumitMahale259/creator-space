@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from 'react';
 import './UpcomingCallReminder.css';
 
@@ -112,7 +111,6 @@ export default function UpcomingCallReminder({ booking, now }) {
         isLive ? 'call-is-live' : ''
       }`}
     >
-      {/* Close notification */}
       <button
         className="reminder-close"
         onClick={handleDismiss}
@@ -122,8 +120,6 @@ export default function UpcomingCallReminder({ booking, now }) {
       </button>
 
       <div className="reminder-main">
-
-        {/* Avatar */}
         <div className="reminder-avatar">
           {booking.avatar ? (
             <img src={booking.avatar} alt={booking.name} />
@@ -131,10 +127,7 @@ export default function UpcomingCallReminder({ booking, now }) {
             initials
           )}
         </div>
-
-        {/* Notification content */}
         <div className="reminder-content">
-
           <span className="reminder-time">
             {isLive ? (
               <>
@@ -158,10 +151,7 @@ export default function UpcomingCallReminder({ booking, now }) {
 
         </div>
       </div>
-
-      {/* Action buttons */}
       <div className="reminder-actions">
-
         {!isLive ? (
           <>
             <button
@@ -207,7 +197,6 @@ export default function UpcomingCallReminder({ booking, now }) {
             <button
               className="join-call-button live-join-button"
               onClick={handleJoinCall}
-              // disabled={!meetingUrl}
             >
               <svg
                 viewBox="0 0 24 24"

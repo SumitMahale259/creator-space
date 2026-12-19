@@ -50,7 +50,7 @@ const initialHours = {
   },
 };
 
-// Generate 30-minute time intervals.
+// Generates 30-minute time intervals.
 const TIME_OPTIONS = [];
 
 for (let hour = 6; hour <= 22; hour++) {
@@ -88,7 +88,6 @@ function TimeDropdown({ value, options, onChange, disabledValues = [] }) {
         onClick={() => setOpen(!open)}
       >
         {formatTime(value)}
-        {/* <span className="dropdown-chevron">⌄</span> */}
       </button>
 
       {open && (
@@ -722,8 +721,6 @@ export default function Availability() {
 
   return (
     <div className="availability-page">
-
-      {/* Header */}
       <div className="availability-header">
 
         <div className="availability-heading">
@@ -770,10 +767,7 @@ export default function Availability() {
 
       </div>
 
-      {/* Main Grid */}
       <div className="availability-grid">
-
-        {/* Weekly Hours */}
         <section className="availability-card weekly-hours-card">
 
           <div className="card-heading">
@@ -909,19 +903,13 @@ export default function Availability() {
 
         </section>
 
-        {/* Right Side */}
         <aside className="availability-right-column">
-
-          {/* Unavailable Days */}
           <section className="availability-card side-card">
-
             <h3>Unavailable days</h3>
-
             <p>
               No one can book you on these days. If your AI agent is on,
               it still takes brand calls.
             </p>
-
             <div className="unavailable-list">
                 {unavailableDays.map((day) => {
                     const start = new Date(`${day.startDate || day.date}T00:00:00`);
@@ -1074,27 +1062,21 @@ export default function Availability() {
 
       </div>
 
-      {/* Floating Booking Link */}
       <div className="floating-booking-link">
-
         <span className="booking-link-globe">◎</span>
-
         <div className="booking-link-text">
           <span>Your booking page</span>
           <strong>{bookingLink}</strong>
         </div>
-
         <button onClick={copyBookingLink}>
           Copy
         </button>
-
         <button
           className="open-booking-link"
           onClick={() => window.open(`https://${bookingLink}`, '_blank')}
         >
           ↗ Open
         </button>
-
       </div>
 
       <AddUnavailableDaysModal
@@ -1107,7 +1089,6 @@ export default function Availability() {
       {showSaveToast && (
         <div className="availability-toast">
             <span className="toast-check">✓</span>
-
             <span>
             Availability saved · Your booked calls stay as they are
             </span>
@@ -1117,16 +1098,12 @@ export default function Availability() {
         {blocker.state === 'blocked' && (
             <div className="availability-modal-overlay">
                 <div className="availability-confirm-modal">
-
                 <h2>Save changes to availability?</h2>
-
                 <p>
                     You changed your weekly hours. Save them before you
                     leave, or they'll be lost.
                 </p>
-
                 <div className="availability-modal-actions">
-
                     <button
                     className="discard-button"
                     onClick={handleDiscardAndLeave}
@@ -1143,7 +1120,6 @@ export default function Availability() {
                     </button>
 
                 </div>
-
                 <button
                     className="stay-button"
                     onClick={handleStayOnAvailability}
@@ -1154,7 +1130,6 @@ export default function Availability() {
                 </div>
             </div>
         )}
-
     </div>
   );
 }

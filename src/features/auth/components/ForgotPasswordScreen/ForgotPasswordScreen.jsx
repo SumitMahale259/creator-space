@@ -5,7 +5,6 @@ export default function ForgotPasswordScreen({ loginValue, onBack, onEdit }) {
   const [screen, setScreen] = useState('inbox');
 
   const sendResetLink = () => {
-    // TODO: Call your password-reset API here.
     setScreen('inbox');
   };
 
@@ -46,9 +45,6 @@ export default function ForgotPasswordScreen({ loginValue, onBack, onEdit }) {
           <button className="continue-button" type="button" onClick={sendResetLink}>
             Send Reset link
           </button>
-          {/* <div className="resend-password">
-            <button type="button" onClick={() => setScreen('inbox')}>Back</button>
-          </div> */}
         </>
       )}
     </div>

@@ -1,10 +1,5 @@
-
 import { useState } from 'react';
-import {
-  formatBookingDate,
-  formatBookingTime,
-} from '../../utils/bookingUtils';
-
+import { formatBookingDate, formatBookingTime } from '../../utils/bookingUtils';
 import './DeclineRequestModal.css';
 
 const declineReasons = [
@@ -37,7 +32,6 @@ export default function DeclineRequestModal({
       respondedAt: new Date().toISOString(),
     };
 
-    // Demo: log the creator's decline response.
     console.log('Booking decline response:', response);
 
     onConfirm(response);
@@ -56,7 +50,6 @@ export default function DeclineRequestModal({
         aria-modal="true"
         aria-labelledby="decline-modal-title"
       >
-        {/* Header */}
         <div className="decline-modal-header">
           <div>
             <h2 id="decline-modal-title">
@@ -81,7 +74,6 @@ export default function DeclineRequestModal({
           </button>
         </div>
 
-        {/* Reasons */}
         <div className="decline-modal-section">
           <label className="decline-section-label">
             Reason
@@ -103,7 +95,6 @@ export default function DeclineRequestModal({
           </div>
         </div>
 
-        {/* Optional Message */}
         <div className="decline-modal-section">
           <label
             className="decline-section-label"
@@ -133,7 +124,6 @@ export default function DeclineRequestModal({
           </div>
         </div>
 
-        {/* Send Booking Link */}
         {booking.type === 'fans' && (
           <label className="decline-booking-link-option">
             <input
@@ -156,7 +146,6 @@ export default function DeclineRequestModal({
           </label>
         )}
 
-        {/* Refund Information */}
         <div className="decline-refund-note">
           <span>▣</span>
 
@@ -167,7 +156,6 @@ export default function DeclineRequestModal({
           </p>
         </div>
 
-        {/* Footer */}
         <div className="decline-modal-footer">
           <button
             className="decline-cancel-button"

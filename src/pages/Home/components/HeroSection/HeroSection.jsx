@@ -16,7 +16,6 @@ export default function HeroSection() {
           <Button href="#learn-more" variant="secondary">Learn More</Button>
         </div>
       </div>
-
       <div className="image-placeholder" role="img" aria-label="Image placeholder">
         <span>IMAGE PLACEHOLDER</span>
       </div>

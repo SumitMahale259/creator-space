@@ -79,20 +79,16 @@ export default function AppRoutes({
           )
         }
       >
-
-        {/* Dashboard Home */}
         <Route
           index
           element={<DashboardHome profile={profile} />}
         />
 
-        {/* Bookings */}
         <Route
           path="bookings"
           element={<Bookings />}
         />
 
-        {/* Booking Availability */}
         <Route
           path="bookings/availability"
           element={<Availability />}

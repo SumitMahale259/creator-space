@@ -88,7 +88,6 @@ export default function AddUnavailableDaysModal({
     const firstDay = new Date(year, month, 1);
     const lastDay = new Date(year, month + 1, 0);
 
-    // Monday-based calendar.
     const startingDay = (firstDay.getDay() + 6) % 7;
 
     const days = [];
@@ -104,7 +103,6 @@ export default function AddUnavailableDaysModal({
     return days;
   }, [currentMonth]);
 
-  // Normalize previously saved unavailable ranges.
   const unavailableRanges = unavailableDays.map((item) => {
     const start = item.startDate || item.date;
     const end = item.endDate || item.startDate || item.date;
@@ -160,7 +158,6 @@ export default function AddUnavailableDaysModal({
 
   const selectedEnd = endDate || startDate;
 
-  // Check if any existing unavailable range intersects selection.
   const overlapsUnavailable = Boolean(
     startDate &&
     selectedEnd &&
@@ -232,7 +229,6 @@ export default function AddUnavailableDaysModal({
         aria-modal="true"
         aria-labelledby="unavailable-modal-title"
       >
-        {/* Header */}
         <div className="unavailable-modal-header">
           <div>
             <h2 id="unavailable-modal-title">
@@ -250,11 +246,10 @@ export default function AddUnavailableDaysModal({
             onClick={resetAndClose}
             aria-label="Close modal"
           >
-            ×
+            x
           </button>
         </div>
 
-        {/* Calendar */}
         <div className="calendar-container">
 
           <div className="calendar-header">
@@ -332,7 +327,6 @@ export default function AddUnavailableDaysModal({
           </p>
         </div>
 
-        {/* Selected Range */}
         {startDate && (
           <div className="selected-range-summary">
             <span>▦</span>
@@ -346,7 +340,6 @@ export default function AddUnavailableDaysModal({
           </div>
         )}
 
-        {/* Personal Note */}
         <div className="unavailable-note-field">
           <label htmlFor="unavailable-note">
             Note for yourself (optional)
@@ -362,7 +355,6 @@ export default function AddUnavailableDaysModal({
           />
         </div>
 
-        {/* Existing Bookings Warning */}
         {overlappingBookings.length > 0 && (
           <div className="booking-conflict-warning">
             <strong className="warning-heading">
@@ -397,7 +389,6 @@ export default function AddUnavailableDaysModal({
           </p>
         )}
 
-        {/* Footer */}
         <div className="unavailable-modal-footer">
 
           <button

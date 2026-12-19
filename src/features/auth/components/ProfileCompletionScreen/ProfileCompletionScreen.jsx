@@ -273,7 +273,6 @@ export default function ProfileCompletionScreen({ onSubmit }) {
         </button>
       </form>
 
-      {/* Image Crop Modal */}
       {isCropping && selectedImage && (
         <div className="crop-modal-overlay">
           <div

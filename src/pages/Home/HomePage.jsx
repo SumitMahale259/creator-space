@@ -11,11 +11,9 @@ export default function HomePage({
   return (
     <>
       <Navbar onSignInClick={onSignInClick} />
-
       <main>
         <HeroSection />
       </main>
-
       <SignInModal
         isOpen={isSignInOpen}
         onClose={onClose}

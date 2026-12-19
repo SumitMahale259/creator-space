@@ -1,4 +1,4 @@
-import { formatBookingTime, getCallState, getCountdown } from '../utils/bookingUtils';
+import { getCallState, getCountdown } from '../utils/bookingUtils';
 import './NextCallCard.css';
 
 export default function NextCallCard({ booking, now }) {
@@ -10,7 +10,6 @@ export default function NextCallCard({ booking, now }) {
   });
 
   const joinCall = () => {
-    // Demo only: connect this handler to your video/voice call room later.
     window.alert(`Demo: joining ${booking.name}'s ${booking.callType.toLowerCase()} call.`);
   };
 

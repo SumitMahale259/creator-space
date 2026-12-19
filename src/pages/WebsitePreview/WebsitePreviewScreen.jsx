@@ -41,16 +41,13 @@ export default function WebsitePreviewScreen({
             </header>
 
             <div className="website-setup-layout">
-
-                {/* Website preview */}
                 <div className="website-browser">
                 <div className="browser-topbar">
                     <div className="browser-dots">
-                    <span />
-                    <span />
-                    <span />
+                        <span />
+                        <span />
+                        <span />
                     </div>
-
                     <div className="browser-url">
                     creators.app/{profile?.username || 'username'}
                     </div>
@@ -78,12 +75,10 @@ export default function WebsitePreviewScreen({
 
                     <div className="preview-content">
 
-                    {/* Creator profile column */}
                     <aside className="preview-sidebar">
                         <div className="preview-cover">
                             <div className="cover-placeholder">
                                 <img src={profileBannerImage} alt="Creator" />
-                                {/* <span>Creator Cover</span> */}
                             </div>
                         </div>
 
@@ -129,7 +124,6 @@ export default function WebsitePreviewScreen({
                         </div>
                     </aside>
 
-                    {/* Posts column */}
                     <section className="preview-feed">
                         <div className="preview-filters">
                         <span className="selected">All</span>
@@ -158,7 +152,6 @@ export default function WebsitePreviewScreen({
                         <p>Studio shoot</p>
                     </section>
 
-                    {/* Right preview column */}
                     <aside className="preview-right">
                         <div className="preview-event">
                         <span>UPCOMING EVENT</span>
@@ -188,7 +181,6 @@ export default function WebsitePreviewScreen({
                 </div>
                 </div>
 
-                {/* Customization panel */}
                 <div className="website-customization">
 
                 <div className="customization-card">
@@ -252,27 +244,26 @@ export default function WebsitePreviewScreen({
                 </div>
             </div>
 
-            {/* Bottom actions */}
             <div className="website-setup-actions">
                 <button
-                type="button"
-                className="complete-website-button"
-                onClick={() =>
-                    onComplete?.({
-                    color: selectedColor,
-                    font: selectedFont,
-                    })
-                }
+                    type="button"
+                    className="complete-website-button"
+                    onClick={() =>
+                        onComplete?.({
+                        color: selectedColor,
+                        font: selectedFont,
+                        })
+                    }
                 >
-                Complete Building the Website
+                    Complete Building the Website
                 </button>
 
                 <button
-                type="button"
-                className="skip-dashboard-button"
-                onClick={onSkip}
+                    type="button"
+                    className="skip-dashboard-button"
+                    onClick={onSkip}
                 >
-                Skip to Dashboard
+                    Skip to Dashboard
                 </button>
             </div>
         </div>

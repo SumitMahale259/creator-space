@@ -16,7 +16,6 @@ export default function BookingRequestCard({ booking, onView, onAccept, onDeclin
               </span>
             </div>
         </div>
-            {/* <strong className="booking-price">₹{booking.price.toLocaleString('en-IN')}</strong> */}
             <div className="booking-price-section">
               <strong className="booking-price">
                 ₹{booking.price.toLocaleString('en-IN')}
@@ -42,7 +41,6 @@ export default function BookingRequestCard({ booking, onView, onAccept, onDeclin
           <div className="booking-request-footer">
             <button className="booking-view-link" onClick={onView}>View details <span>›</span></button>
             <div className="booking-request-actions">
-              {/* <span className="booking-response-time">◷ Respond in {booking.requestAge}</span> */}
               <button className="booking-secondary-button" onClick={onDecline}>Decline</button>
               <button className="booking-primary-button" onClick={onAccept}>Accept</button>
             </div>

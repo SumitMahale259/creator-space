@@ -1,162 +1,3 @@
-// import { useNavigate } from 'react-router-dom';
-// import './Bookings.css';
-
-// export default function Bookings() {
-//   const navigate = useNavigate();
-
-//   const goToAvailability = () => {
-//     navigate('/dashboard/bookings/availability');
-//   };
-
-//   return (
-//     <div className="bookings-page">
-
-//       <div className="bookings-heading">
-//         <h1>Bookings</h1>
-//         <p>Get booked for 1:1 calls by fans and brands.</p>
-//       </div>
-
-//       {/* Hero Section */}
-//       <section className="bookings-hero">
-
-//         <div className="bookings-hero-content">
-
-//           <span className="hero-eyebrow">
-//             BOOKINGS · 1:1 CALLS
-//           </span>
-
-//           <h2>
-//             Get paid for your time,
-//             <br />
-//             and let brands come to you
-//           </h2>
-
-//           <p>
-//             Fans book paid video or voice calls with you.
-//             Brands book calls to talk collabs. You set the
-//             hours and prices — and approve every request.
-//           </p>
-
-//           <button
-//             className="setup-bookings-button"
-//             onClick={goToAvailability}
-//           >
-//             Set up bookings
-//             <span>↗</span>
-//           </button>
-
-//           <small>
-//             Takes about 3 minutes. Nothing goes live until
-//             you share your link.
-//           </small>
-
-//         </div>
-
-//         {/* Booking Illustration */}
-//         <div className="bookings-hero-visual">
-
-//           <div className="booking-rings">
-//             <div className="ring ring-one"></div>
-//             <div className="ring ring-two"></div>
-//             <div className="ring ring-three"></div>
-//           </div>
-
-//           <div className="booking-request-card">
-
-//             <div className="request-top">
-//               <div className="request-avatar">P</div>
-
-//               <div className="request-details">
-//                 <strong>Priya Sharma</strong>
-//                 <span>Video · 30 min · Thu 4:00 PM</span>
-//               </div>
-
-//               <strong className="request-price">₹1,500</strong>
-//             </div>
-
-//             <div className="request-actions">
-//               <button>Decline</button>
-//               <button>Accept</button>
-//             </div>
-
-//           </div>
-
-//           <div className="brand-request">
-//             <span>♧</span>
-//             Nike wants a collab call
-//           </div>
-
-//         </div>
-
-//       </section>
-
-//       {/* Getting Started */}
-//       <section className="booking-steps">
-
-//         <div className="booking-steps-header">
-//           <span>GET STARTED · 2 STEPS + 2 OPTIONAL</span>
-
-//           <div className="steps-progress">
-//             <div className="progress-lines">
-//               <span></span>
-//               <span></span>
-//             </div>
-//             <small>0 of 2 done</small>
-//           </div>
-//         </div>
-
-//         <div className="booking-steps-grid">
-
-//           {/* Step 1 */}
-//           <div className="booking-step">
-
-//             <span className="step-number">1</span>
-
-//             <h3>Set your hours & prices</h3>
-
-//             <p>
-//               Pick when people can book you and what each
-//               call costs — all on one page.
-//             </p>
-
-//             <button
-//               className="step-action-button"
-//               onClick={goToAvailability}
-//             >
-//               <span>▦</span>
-//               Set hours & prices
-//             </button>
-
-//           </div>
-
-//           {/* Step 2 */}
-//           <div className="booking-step">
-
-//             <span className="step-number">2</span>
-
-//             <h3>
-//               Let AI take brand calls
-//               <span className="optional-tag">Optional</span>
-//             </h3>
-
-//             <p>
-//               Your AI agent talks in your voice, finds out
-//               budget and timeline, and sends you a summary.
-//             </p>
-
-//           </div>
-
-//         </div>
-
-//       </section>
-
-//     </div>
-//   );
-// }
-
-
-
-
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useOutletContext } from 'react-router-dom';
 import './Bookings.css';
@@ -365,13 +206,9 @@ export default function Bookings() {
             audioCalls={1000}
             totalBookings={1000}
           />
-
           <div className="bookings-dashboard-divider" />
-
           <div className="bookings-dashboard-grid">
-
             <main className="bookings-main-column">
-
               <div className="bookings-section-toolbar">
                 <button
                   className="past-calls-link"
@@ -384,7 +221,6 @@ export default function Bookings() {
               </div>
 
               <section className="booking-section">
-
                 <div className="booking-section-heading">
                   <div className="booking-section-title">
                     <span>NEEDS YOUR RESPONSE</span>
@@ -392,7 +228,6 @@ export default function Bookings() {
                       {visibleRequests.length}
                     </span>
                   </div>
-
                   <p>
                     Unanswered requests expire after 48h,
                     or 2h before the call
@@ -449,7 +284,6 @@ export default function Bookings() {
         </>
       )}
 
-      {/* Booking Details Drawer */}
       <BookingDetailsDrawer
         open={drawerOpen}
         booking={selectedBooking}
@@ -461,7 +295,6 @@ export default function Bookings() {
         onAccept={acceptRequest}
       />
 
-      {/* Decline Request Modal */}
       {showDeclineModal && pendingDeclineBooking && (
         <DeclineRequestModal
           booking={pendingDeclineBooking}
@@ -470,25 +303,19 @@ export default function Bookings() {
         />
       )}
 
-      {/* Decline Success Toast */}
       {showDeclineToast && declinedBooking && (
         <div className="booking-success-toast">
-
           <span className="toast-check">✓</span>
-
           <span>
             Request declined · {declinedBooking.booking.name}
             {' '}is refunded ₹
             {declinedBooking.booking.price.toLocaleString('en-IN')}
           </span>
-
           <button onClick={handleUndoDecline}>
             Undo
           </button>
-
         </div>
       )}
-
     </div>
   );
 }
