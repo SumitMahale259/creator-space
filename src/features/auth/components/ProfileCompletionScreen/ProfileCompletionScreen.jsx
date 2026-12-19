@@ -1,98 +1,3 @@
-// import { useState } from 'react';
-// import '../../styles/ProfileCompletionScreen.css';
-
-// export default function ProfileCompletionScreen({ onSubmit }) {
-//   const [firstName, setFirstName] = useState('');
-//   const [lastName, setLastName] = useState('');
-//   const [username, setUsername] = useState('');
-
-//   const handleSubmit = async (event) => {
-//     event.preventDefault();
-//     await onSubmit({ firstName: firstName.trim(), lastName: lastName.trim(), username });
-//   };
-
-//   return (
-//     <div className="profile-content">
-//       <div className="profile-heading">
-//         <h2>Complete your profile</h2>
-//         <p>This is how fans will see you.</p>
-//       </div>
-
-//       <div className="profile-avatar-wrapper">
-//         <div className="profile-avatar" aria-hidden="true">
-//           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-//             <circle cx="12" cy="8" r="3.5" />
-//             <path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" />
-//           </svg>
-//         </div>
-//         <button
-//           type="button"
-//           className="profile-avatar-add"
-//           aria-label="Add profile picture"
-//           onClick={() => document.getElementById('profile-picture-input')?.click()}
-//         >
-//           +
-//         </button>
-//         <input id="profile-picture-input" type="file" accept="image/*" hidden />
-//       </div>
-
-//       <form className="profile-form" onSubmit={handleSubmit}>
-//         <div className="profile-name-row">
-//           <div className="profile-field">
-//             <label htmlFor="profile-first-name">First Name</label>
-//             <input
-//               id="profile-first-name"
-//               type="text"
-//               placeholder="First name"
-//               value={firstName}
-//               onChange={(event) => setFirstName(event.target.value)}
-//               required
-//             />
-//           </div>
-
-//           <div className="profile-field">
-//             <label htmlFor="profile-last-name">Last Name</label>
-//             <input
-//               id="profile-last-name"
-//               type="text"
-//               placeholder="Last name"
-//               value={lastName}
-//               onChange={(event) => setLastName(event.target.value)}
-//               required
-//             />
-//           </div>
-//         </div>
-
-//         <div className="profile-field username-field">
-//           <label htmlFor="profile-username">Username</label>
-//           <input
-//             id="profile-username"
-//             type="text"
-//             placeholder="Choose a username"
-//             value={username}
-//             onChange={(event) => setUsername(
-//               event.target.value.toLowerCase().replace(/[^a-z0-9_]/g, '')
-//             )}
-//             required
-//           />
-//           <p className="username-preview">creators.app/{username || 'username'}</p>
-//         </div>
-
-//         <button
-//           type="submit"
-//           className="continue-button profile-continue"
-//           disabled={!firstName.trim() || !lastName.trim() || !username.trim()}
-//         >
-//           Continue
-//         </button>
-//       </form>
-//     </div>
-//   );
-// }
-
-
-
-
 import { useState } from 'react';
 import Cropper from 'react-easy-crop';
 import './ProfileCompletionScreen.css';
@@ -151,20 +56,28 @@ export default function ProfileCompletionScreen({ onSubmit }) {
   const [isCropping, setIsCropping] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
+  const [imageError, setImageError] = useState('');
+
   const handleImageSelect = (event) => {
     const file = event.target.files?.[0];
-
     if (!file) return;
+    const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+    const allowedTypes = ['image/png', 'image/jpeg'];
 
-    if (!file.type.startsWith('image/')) {
-      alert('Please select a valid image.');
+    if (!allowedTypes.includes(file.type)) {
+      setImageError('Please use a PNG or JPG image.');
+      event.target.value = '';
       return;
     }
 
-    if (file.size > 10 * 1024 * 1024) {
-      alert('Please select an image smaller than 10MB.');
+    if (file.size > MAX_FILE_SIZE) {
+      setImageError(
+        'This file is too large. Please use a PNG or JPG under 5MB.'
+      );
+      event.target.value = '';
       return;
     }
+    setImageError('');
 
     const imageUrl = URL.createObjectURL(file);
 
@@ -172,8 +85,6 @@ export default function ProfileCompletionScreen({ onSubmit }) {
     setCrop({ x: 0, y: 0 });
     setZoom(1);
     setIsCropping(true);
-
-    // Allow selecting the same file again later.
     event.target.value = '';
   };
 
@@ -206,6 +117,7 @@ export default function ProfileCompletionScreen({ onSubmit }) {
 
       setProfileImage(previewUrl);
       setProfilePicture(croppedFile);
+      setImageError('');
       setIsCropping(false);
 
       URL.revokeObjectURL(selectedImage);
@@ -230,6 +142,13 @@ export default function ProfileCompletionScreen({ onSubmit }) {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
+    if (!profilePicture) {
+      setImageError('A profile photo is required');
+      return;
+    }
+
+    setImageError('');
+
     await onSubmit({
       firstName: firstName.trim(),
       lastName: lastName.trim(),
@@ -246,20 +165,29 @@ export default function ProfileCompletionScreen({ onSubmit }) {
       </div>
 
       <div className="profile-avatar-wrapper">
-        {profileImage ? (
-          <img
-            src={profileImage}
-            alt="Profile preview"
-            className="profile-avatar-image"
-          />
-        ) : (
-          <div className="dummy-profile-avatar" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <circle cx="12" cy="8" r="3.5" />
-              <path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" />
-            </svg>
-          </div>
-        )}
+        <div className={`profile-avatar-container ${imageError ? 'has-error' : ''}`}>
+
+          {profileImage ? (
+            <img
+              src={profileImage}
+              alt="Profile preview"
+              className="profile-avatar-image"
+            />
+          ) : (
+            <div className="dummy-profile-avatar" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              >
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" />
+              </svg>
+            </div>
+          )}
+
+        </div>
 
         <button
           type="button"
@@ -275,11 +203,20 @@ export default function ProfileCompletionScreen({ onSubmit }) {
         <input
           id="profile-picture-input"
           type="file"
-          accept="image/png,image/jpeg,image/webp"
+          accept="image/png,image/jpeg"
           hidden
           onChange={handleImageSelect}
         />
+
       </div>
+
+      {/* Image validation message */}
+      {imageError && (
+        <div className="profile-image-error" role="alert">
+          <span className="error-icon">⚠</span>
+          <span>{imageError}</span>
+        </div>
+      )}
 
       <form className="profile-form" onSubmit={handleSubmit}>
         <div className="profile-name-row">
