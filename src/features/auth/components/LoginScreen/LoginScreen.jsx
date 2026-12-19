@@ -36,12 +36,43 @@ export default function LoginScreen({
           </button>
         </div>
 
-        <input
+        {/* <input
           className="login-input"
           type={loginMethod === 'email' ? 'email' : 'tel'}
           placeholder={loginMethod === 'email' ? 'you@email.com' : '+91 00000 00000'}
           value={loginValue}
-          onChange={(event) => setLoginValue(event.target.value)}
+          // onChange={(event) => setLoginValue(event.target.value)}
+          onChange={(event) => {
+            const value = event.target.value;
+            setLoginValue(
+              loginMethod === 'mobile'
+                ? value.replace(/\D/g, '').slice(0, 10)
+                : value
+            );
+          }}
+          required
+        /> */}
+        <input
+          className="login-input"
+          type={loginMethod === 'email' ? 'email' : 'tel'}
+          inputMode={loginMethod === 'mobile' ? 'numeric' : 'email'}
+          pattern={loginMethod === 'mobile' ? '[0-9]{10}' : undefined}
+          maxLength={loginMethod === 'mobile' ? 10 : undefined}
+          placeholder={
+            loginMethod === 'email'
+              ? 'you@email.com'
+              : '+91 00000 00000'
+          }
+          value={loginValue}
+          onChange={(event) => {
+            const value = event.target.value;
+
+            setLoginValue(
+              loginMethod === 'mobile'
+                ? value.replace(/\D/g, '').slice(0, 10)
+                : value
+            );
+          }}
           required
         />
 
